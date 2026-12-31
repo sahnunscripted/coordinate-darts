@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import Balloon from './Balloon';
 import Dart from './Dart';
 import PopSvgAnimation from './PopSvgAnimation';
@@ -113,31 +115,45 @@ export default function CoordinatePlane({ range, balloon, dart, burst }) {
           },${PLOT.top - 20}`}
           className="axis-arrow"
         />
-        <text x={PLOT_RIGHT + 48} y={middle - 1} textAnchor="middle" className="axis-title">
-          X
+        {/* Axis names like a textbook plane: x at the right end of the
+            x-axis, y at the top of the y-axis. */}
+        <text x={PLOT_RIGHT + 50} y={middle - 16} textAnchor="middle" className="axis-title">
+          x
         </text>
-        <text x={center} y={PLOT.top - 48} textAnchor="middle" className="axis-title">
-          Y
+        <text x={center + 22} y={PLOT.top - 44} textAnchor="start" className="axis-title">
+          y
         </text>
 
-        {/* Tick labels: along the left edge (y values) and bottom edge (x values) */}
+        {/* Tick numbers run right along the axes through the origin. */}
+        <text
+          x={center - 6}
+          y={middle + 21}
+          textAnchor="end"
+          className={`tick-label tick-label--axis${dense ? ' tick-label--dense' : ''}`}
+        >
+          0
+        </text>
         {ticks.map((value) => {
-          const hideWhenNarrow = dense && value % 2 !== 0;
-          const classes = `tick-label${dense ? ' tick-label--dense' : ''}${
-            hideWhenNarrow ? ' tick-label--odd' : ''
+          if (value === 0) return null;
+          // Little squares has 21 grid lines per axis; every other label is
+          // enough to read the plane and keeps the labels near the origin
+          // from crowding each other.
+          const hideOdd = dense && value % 2 !== 0;
+          const classes = `tick-label tick-label--axis${dense ? ' tick-label--dense' : ''}${
+            hideOdd ? ' tick-label--odd' : ''
           }`;
           return (
             <g key={`tick-${value}`}>
               <text
                 x={center + value * unit}
-                y={PLOT_BOTTOM + 28}
+                y={middle + 24}
                 textAnchor="middle"
                 className={classes}
               >
                 {formatNumber(value)}
               </text>
               <text
-                x={PLOT.left - 14}
+                x={center - 12}
                 y={middle - value * unit}
                 textAnchor="end"
                 dominantBaseline="central"
@@ -148,6 +164,8 @@ export default function CoordinatePlane({ range, balloon, dart, burst }) {
             </g>
           );
         })}
+
+        <circle cx={center} cy={middle} r="4" fill="#93d3ff" />
       </g>
 
       {/* Keys are prefixed per piece type: balloon, burst and dart ids come

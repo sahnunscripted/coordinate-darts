@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { useId } from 'react';
 
 /** Small logo: a mini coordinate grid with a balloon sitting on an intersection. */

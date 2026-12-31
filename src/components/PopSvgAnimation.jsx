@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 const PARTICLE_COUNT = 10;
 
 /** Short-lived ring, flash and confetti shown where a balloon popped. */

@@ -1,14 +1,28 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { POINTS_PER_POP } from '../lib/constants';
 
-/** Score hero, accuracy stats, and the New game button. */
-export default function Scoreboard({ score, highScore, hits, misses, streak, onNewGame }) {
-  const throws = hits + misses;
-  const accuracy = throws === 0 ? null : Math.round((hits / throws) * 100);
+/**
+ * Score hero, accuracy stats, and the New game button. Shared by both games;
+ * the labels and footer note can be tailored per game.
+ */
+export default function Scoreboard({
+  score,
+  highScore,
+  hits,
+  misses,
+  streak,
+  onNewGame,
+  hitsLabel = 'Hits',
+  note,
+}) {
+  const attempts = hits + misses;
+  const accuracy = attempts === 0 ? null : Math.round((hits / attempts) * 100);
 
   const stats = [
     { label: 'Accuracy', value: accuracy === null ? '—' : `${accuracy}%` },
     { label: 'Streak', value: streak > 0 ? `${streak}` : '—' },
-    { label: 'Hits', value: hits },
+    { label: hitsLabel, value: hits },
     { label: 'Misses', value: misses },
   ];
 
@@ -50,7 +64,8 @@ export default function Scoreboard({ score, highScore, hits, misses, streak, onN
       </button>
 
       <p className="scoreboard__note">
-        Each balloon is worth {POINTS_PER_POP} points. Your progress is saved on this device.
+        {note ??
+          `Each balloon is worth ${POINTS_PER_POP} points. Your progress is saved on this device.`}
       </p>
     </section>
   );

@@ -1,14 +1,28 @@
-# Coordinate Darts
+# Coordinate Darts & Transformation Wizard
 
-A small React game played on a coordinate plane. Balloons appear on exact grid
-intersections (e.g. `(3, 2)` — never in the middle of a square); type the
-balloon's coordinates into the two entry boxes and throw a dart to pop it for
-**10 points**. The boxes are deliberately not labelled x/y — reading the
-ordered pair in the right order is part of the challenge. The dart glides in
-slow motion for about 1.6 seconds before landing; a hit pops the balloon for
-**10 points** with a synthesized "pop" sound and a **HIT!** announcement, while
-a miss is a whiff with its own sound and a **Miss** message. Progress and
-preferences are saved on the device with `localStorage`.
+A small React arcade for the coordinate plane. The first thing you see is the
+**Choose a Game** page with a thumbnail for each game:
+
+- **Coordinate Darts** — balloons appear on exact grid intersections (e.g.
+  `(3, 2)` — never in the middle of a square); type the balloon's coordinates
+  into the two entry boxes and throw a dart to pop it for **10 points**. The
+  boxes are deliberately not labelled x/y — reading the ordered pair in the
+  right order is part of the challenge. The dart glides in slow motion for
+  about 1.6 seconds before landing; a hit pops the balloon with a synthesized
+  "pop" sound and a **HIT!** announcement, while a miss is a whiff with its
+  own sound and a **Miss** message.
+- **Transformation Wizard** — scalene triangles on a coordinate plane. A solid
+  source triangle `ABC` sits in one quadrant and a dashed target outline sits
+  in another. Pick the transformation type (Reflection, Translation, Rotation
+  or Dilation), then the exact details (e.g. *Reflect across the Y-axis*,
+  *Rotate 90° counterclockwise*, *Dilate by a factor of 2*). Both right and
+  the triangle animates onto the dashed outline for **10 points**. Both
+  selections made but the combination wrong and the transformation plays out
+  in slow motion, lands where the chosen transformation actually goes, and
+  prompts you to try again.
+
+Progress and preferences are saved on the device with `localStorage` per game.
+Both games share a gem-like look and synthesized sound effects.
 
 Built with React (hooks only, plain JSX — no TypeScript) and Vite. No UI
 framework or external assets; icons, graphics and sounds are all generated in
@@ -23,11 +37,27 @@ npm run build    # production build into dist/
 npm run preview  # serve the production build
 ```
 
-## How to play
+## Navigating
+
+The app opens on **Choose a Game**. Each thumbnail card links to its game
+using hash routes, so browser Back/Forward and direct links work:
+
+| Route | Page |
+| --- | --- |
+| `#/` (or no hash) | Choose a Game |
+| `#/coordinate-darts` | Coordinate Darts |
+| `#/transformation-wizard` | Transformation Wizard |
+
+Every game page has an **← All games** link back to the picker.
+
+## Coordinate Darts — how to play
 
 1. Each balloon is anchored at a grid intersection, e.g. `(3, 2)`.
 2. Type the coordinates into the two boxes (first box, then second box) and
-   press **Throw** (or Enter).
+   press **Throw** (or Enter). On phones and tablets an on-screen keypad
+   appears below the boxes with large digit keys and a prominent **−** key
+   that toggles the negative sign; use **First** / **Second** to switch boxes
+   and **⌫** to delete.
    - The dart flies in slow motion for about 1.6 seconds before it lands; the
      result is not revealed until then.
    - **Pop:** +10 points, streak +1, "HIT!" and a pop sound.
@@ -41,36 +71,91 @@ npm run preview  # serve the production build
 | **Big squares** (default) | −5 to 5 | Large cells, e.g. `(3, 2)` is easy to find |
 | **Little squares** | −10 to 10 | Half-size cells, full −10…10 plane |
 
-Switch modes at any time from the header toggle. In Little squares mode, odd
-tick labels are hidden on narrow screens so the 21 labels never overlap.
+The board is labelled like a textbook coordinate plane: the tick numbers run
+right along the axes through the origin, with `x` at the right end of the
+x-axis and `y` at the top of the y-axis. Switch modes at any time from the
+header toggle. In Little squares mode, odd tick labels are hidden so the 21
+along-axis labels never crowd or overlap near the origin.
 
-### Sound
+## Transformation Wizard — how to play
+
+Each puzzle shows a solid, scalene source triangle `ABC` and a dashed target
+triangle `A′B′C′` on a −7…7 coordinate plane. The board is labelled like a
+textbook plane: the numbers run right along the axes through the origin, with
+`x` at the right end of the x-axis and `y` at the top of the y-axis. Every
+transformation is centred on the origin `(0, 0)`.
+
+1. **Step 1 — Transformation type.** Pick *Reflection*, *Translation*,
+   *Rotation* or *Dilation*. A wrong type says "Not quite — try again" and
+   resets the streak. A right type locks in and unlocks the details card.
+2. **Step 2 — Transformation details.** Pick the exact transformation for the
+   chosen type:
+   - Reflection: across the X-axis or Y-axis
+   - Rotation: 90° counterclockwise, 180°, or 270° counterclockwise
+   - Dilation: factor 2 or factor 3
+   - Translation: a direction such as "5 right and 4 up"
+3. **Both right:** the source triangle animates onto the dashed outline
+   (reflections collapse across their mirror axis, rotations sweep an arc,
+   dilations grow from the origin, translations slide). The outline turns
+   green, confetti pops, and you earn **10 points** (+1 solved, +1 streak).
+   A new puzzle appears automatically.
+4. **Wrong combination (both selections made):** the chosen transformation
+   plays out in slow motion — 2.6 seconds — and the triangle lands where that
+   transformation actually goes, marked red, not on the dashed outline. The
+   message says it doesn't fit, the miss counter increments and the streak
+   resets. The same puzzle stays on screen and you try again.
+
+Notes:
+
+- Puzzle triangles are always scalene (three different side lengths), so only
+  one transformation in a puzzle's option list can map the source onto the
+  target.
+- Reflections, rotations and translations always move the triangle to a
+  different quadrant. Dilations scale from the origin, so the image stays in
+  the same quadrant, expanded outward. Dilation puzzles use small scalene
+  triangles near the origin (coordinates 0–2) so both the 2× and 3× images
+  fit the ±7 board; a vertex may sit on an axis or at the origin.
+- Images and every wrong option stay within ±6 on the ±7 board, so the wrong
+  landing is always visible and never clipped by the edge.
+- The generator never repeats the same transformation type twice in a row.
+- **New game** zeroes score, solved, misses and streak while keeping the best
+  score and sound preference.
+
+## Sound
 
 Sound effects are synthesized with the Web Audio API (`src/lib/sound.js`): a
 short noise crack + descending thump for a pop, and a falling band-passed
-whoosh for a whiff. A speaker button in the header mutes/unmutes; the choice is
-persisted. Audio is created only from click handlers, so no autoplay warnings.
+whoosh for a whiff. Both games use the same effects: a correct answer plays
+the pop when the triangle lands, a wrong type or wrong landing plays the
+whiff. A speaker button in each header mutes/unmutes; the choice is persisted
+per game. Audio is created only from click handlers, so no autoplay warnings.
 
-### Local storage
+## Local storage
 
-All keys are prefixed with `coordinate-darts:`.
+Coordinate Darts keys are prefixed with `coordinate-darts:`;
+Transformation Wizard keys use `transformation-wizard:`.
 
 | Key | Stores |
 | --- | --- |
-| `mode` | `"big"` or `"little"` |
-| `muted` | sound toggle |
-| `score`, `hits`, `misses`, `streak` | current game (survives reloads) |
-| `high-score` | best score ever |
+| `coordinate-darts:mode` | `"big"` or `"little"` |
+| `coordinate-darts:muted` | darts sound toggle |
+| `coordinate-darts:score`, `hits`, `misses`, `streak` | darts current game (survives reloads) |
+| `coordinate-darts:high-score` | darts best score ever |
+| `transformation-wizard:muted` | transformation sound toggle |
+| `transformation-wizard:score`, `solved`, `misses`, `streak` | transformation current game |
+| `transformation-wizard:high-score` | transformation best score ever |
 
-**New game** zeroes the current score, hits, misses and streak while keeping
-the best score, mode and sound preference.
+Darts **New game** zeroes the current score, hits, misses and streak while
+keeping the best score, mode and sound preference. Transformation Wizard's
+**New game** does the same for its own counters.
 
 ### Accessibility
 
 - **Keyboard:** every control is a native button, input or form; focus rings
-  are always visible and a skip link jumps straight to the game board. Focus
-  returns to the first coordinate box when a dart lands (or the next balloon
-  appears), and validation errors move focus to the field that needs fixing.
+  are always visible and a skip link jumps straight to the main content. Tabs
+  support Left/Right and Home/End keys. Focus returns to the first coordinate
+  box when a dart lands (or the next balloon appears), and validation errors
+  move focus to the field that needs fixing.
 - **Screen readers:** the feedback box is a `role="status"` live region that
   announces the flight, hit/miss result and every new balloon. Because the
   balloon's on-screen coordinates are part of the challenge, the current
@@ -82,33 +167,83 @@ the best score, mode and sound preference.
 - **Contrast and zoom:** text meets 4.5:1, interactive borders and grid lines
   meet 3:1, and the layout reflows at 320 CSS px and with enlarged text
   spacing. Decorative SVGs and icons are `aria-hidden`.
-- **Motion:** `prefers-reduced-motion: reduce` skips the dart flight and CSS
+- **Motion:** `prefers-reduced-motion: reduce` skips the dart flight, the
+  transformation animation (results jump straight to the landing) and CSS
   animations while keeping the same feedback and results.
+- **Transformation Wizard:** type and detail choices are native buttons with
+  `aria-pressed`; the feedback box is a live region; the plane's accessible
+  name lists both triangles' vertex coordinates and quadrants, and new puzzles
+  are announced in a visually hidden live region. Visual state (correct,
+  wrong, selected) is paired with text in the feedback box, never colour
+  alone.
+- **Mobile keypad:** on narrow or touch devices the native keyboard is
+  suppressed (`inputMode="none"`) and the on-screen keypad is shown instead.
+  Its keys are real buttons with accessible names; the minus key toggles the
+  sign of the active box and the First/Second selector keeps focus in the
+  chosen box.
+
+## About tab and tutoring
+
+The Coordinate Darts About tab is **hidden for now**. Set `SHOW_ABOUT = true`
+in `src/lib/constants.js` to bring it back; while hidden the Play/About tab
+bar is not rendered either.
+
+When shown, the About tab explains the game's goal — making math feel like
+play — and notes that the developer is a private Geometry tutor available for
+hire. It includes a prominent **"Request a free 30-minute intro & diagnostic
+session"** button that opens a pre-filled email to the tutor, plus the email
+address as a plain `mailto:` link.
+
+The contact address is defined once at the top of
+`src/components/AboutPanel.jsx` (`TUTOR_EMAIL`); change it there to use a
+different address.
+
+## License
+
+Coordinate Darts is free and open source software, licensed under the
+**Apache License, Version 2.0**. The full, canonical license text is in
+[`LICENSE`](LICENSE), and `package.json` declares `"license": "Apache-2.0"`.
+Source files carry SPDX identifiers.
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense and
+sell copies of the game and derivative works, including for commercial use,
+provided you keep the license notices, state significant changes, and comply
+with the patent and trademark terms of the license. The software is provided
+"as is", without warranty of any kind. See `LICENSE` for the exact terms.
 
 ## Project structure
 
 ```
 src/
   main.jsx                    React entry (StrictMode)
-  App.jsx                     Game state, timers, handlers, layout
+  App.jsx                     Hash router: Choose a Game / Coordinate Darts / Transformation Wizard
   styles.css                  Theme, responsive layout, SVG + keyframe animations
   components/
+    ChooseGamePage.jsx        "Choose a Game" landing page with both thumbnail cards
+    GameThumbnails.jsx        Static SVG thumbnails for the two games
+    CoordinateDarts.jsx       Coordinate Darts page: state, timers, handlers, layout
+    TransformationWizard.jsx   Transformation Wizard page: puzzle state, cards, scoring
+    TransformPlane.jsx        SVG plane with source triangle, dashed target and moving triangle
+    AboutPanel.jsx            About tab copy + tutoring offer and email CTA
     CoordinatePlane.jsx       SVG plane: grid, X/Y axes, tick labels, pieces
     CoordinateEntry.jsx       Unlabelled coordinate boxes + Throw button (form)
+    CoordinateKeypad.jsx      Touch keypad with digits, prominent minus and backspace
     Balloon.jsx               Balloon sized in grid units, centered on its intersection
     Dart.jsx                  Dart that glides in over 1.6s; tip lands on the typed point
     PopSvgAnimation.jsx       Short-lived ring, flash and confetti after a pop
     FeedbackBox.jsx           Announcer: "HIT!", "Miss", or the coordinate-entry prompt
-    Scoreboard.jsx            Score, best, accuracy, streak, hits/misses, New game
+    Scoreboard.jsx            Score, best, accuracy, streak, hits/solved, misses, New game
     ModeToggler.jsx           Big squares / Little squares segmented control
     SoundToggler.jsx          Mute/unmute button
     BrandHeading.jsx          Header logo
   hooks/
     useLocalStorage.js        useState mirrored to localStorage (fails safe)
+    useMediaQuery.js          Subscribes to CSS media queries for JS behavior
   lib/
-    constants.js              Grid modes, colors, points, storage keys
+    constants.js              Grid modes, colors, points, storage keys, SHOW_ABOUT
     geometry.js               Plot geometry, pixel ↔ plane conversion, hit radius
     game.js                   Balloon spawning, hit test, coordinate formatting
+    transformations.js        Transformation definitions, puzzle generator, animation paths
     sound.js                  Web Audio pop and whiff effects
 ```
 
@@ -130,3 +265,35 @@ src/
   skipped.
 - Balloon positions are random integer intersections within the active range
   and never repeat the previous position or color.
+
+### How Transformation Wizard works
+
+- `src/lib/transformations.js` generates each puzzle on a −7…7 board: it
+  picks a type, an exact detail, a quadrant and a random scalene triangle,
+  then computes the target by applying that transformation to the triangle's
+  vertices. Reflection and rotation sources sit within 1–5 units,
+  translations within 1–3 units (moving 4 or 5 units in each direction), and
+  dilations use a pool of 40 scalene triangles with vertices in 0–2 so both
+  the 2× and 3× images stay within ±6. Translation distractors are picked
+  after the source exists so every wrong landing is in bounds too.
+- Because a scalene triangle has no rotational, reflection or scaling
+  symmetry, exactly one option in a puzzle can map the source onto the target.
+- `interpolatePoint(detail, point, t)` drives the animation: reflection
+  collapses the triangle onto its mirror axis, rotation sweeps an arc around
+  the origin, dilation scales from the origin, and translation slides
+  linearly. The correct animation runs for 1.3 s; a wrong combination runs
+  for 2.6 s (slow motion) and stops at the wrong landing.
+- `TransformPlane.jsx` draws the −7…7 grid, axes and ticks in an 800 × 800
+  viewBox (same geometry helpers as Coordinate Darts). Tick numbers sit along
+  the axes through the origin like a textbook coordinate plane, with `x` at
+  the right end of the x-axis and `y` at the top of the y-axis. It also draws
+  the solid source triangle, the dashed target outline, the moving triangle
+  and an emerald pop burst when the transformation completes. Both triangles
+  carry prime/unprimed vertex labels.
+- `TransformationWizard.jsx` runs the two-step selection flow as a small state
+  machine: `choose-type` → `choose-details` → `animating` → `solved` (new
+  puzzle after 2.2 s) or `wrong` (same puzzle reset after 2.4 s). A wrong
+  type is rejected immediately; wrong details play out before the retry
+  prompt. Scoring, streak, best score, solved/misses and sound mute are saved
+  under `transformation-wizard:` keys. With reduced motion the animation
+  duration is 0, so the result resolves immediately.

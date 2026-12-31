@@ -3,7 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A coordinate-plane darts game: pop balloons anchored on grid intersections.",
+  "description": "Two coordinate-plane games: Coordinate Darts (pop balloons on grid intersections) and Transformation Wizard (match triangles by transformation).",
+  "license": "Apache-2.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { BALLOON_COLORS } from './constants';
 import { hitRadiusFor } from './geometry';
 

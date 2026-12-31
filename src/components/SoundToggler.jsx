@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 /** Speaker toggle. aria-pressed reflects whether sound is ON. */
 export default function SoundToggler({ muted, onToggle }) {
   return (

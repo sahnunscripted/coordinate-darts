@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // The dart is drawn with its tip at the origin and its tail along the local
 // +x axis. Rotated 38° clockwise, the tail points down-right, so the dart
 // flies in from the lower-right along its own axis.

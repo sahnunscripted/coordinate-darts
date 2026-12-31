@@ -1,5 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { useEffect, useId, useRef, useState } from 'react';
+import CoordinateKeypad from './CoordinateKeypad';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { formatNumber } from '../lib/game';
+
+// Phones and tablets type with the on-screen keypad instead of the native
+// keyboard (whose decimal layout often hides the minus sign).
+const KEYPAD_MEDIA_QUERY = '(max-width: 720px), (hover: none) and (pointer: coarse)';
 
 /**
  * Two-field coordinate entry for a throw. The fields are deliberately not
@@ -12,6 +20,8 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
   const [first, setFirst] = useState('');
   const [second, setSecond] = useState('');
   const [error, setError] = useState('');
+  const [activeField, setActiveField] = useState('first');
+  const showKeypad = useMediaQuery(KEYPAD_MEDIA_QUERY);
   const hintId = useId();
   const errorId = useId();
   const formRef = useRef(null);
@@ -61,6 +71,7 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
     setError('');
     setFirst('');
     setSecond('');
+    setActiveField('first');
     onThrow(x, y);
   };
 
@@ -68,6 +79,35 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
     setter(event.target.value);
     if (error) setError('');
   };
+
+  const focusField = (field) => {
+    const ref = field === 'first' ? firstInputRef : secondInputRef;
+    ref.current?.focus({ preventScroll: true });
+  };
+
+  const handleSelectField = (field) => {
+    setActiveField(field);
+    focusField(field);
+  };
+
+  const activeValue = activeField === 'first' ? first : second;
+  const setActiveValue = activeField === 'first' ? setFirst : setSecond;
+
+  const updateActiveValue = (next) => {
+    if (disabled) return;
+    setActiveValue(next);
+    if (error) setError('');
+    focusField(activeField);
+  };
+
+  const handleDigit = (digit) => updateActiveValue(activeValue + digit);
+
+  const handleToggleSign = () =>
+    updateActiveValue(
+      activeValue.startsWith('-') ? activeValue.slice(1) : `-${activeValue}`,
+    );
+
+  const handleBackspace = () => updateActiveValue(activeValue.slice(0, -1));
 
   const describedBy = error ? `${hintId} ${errorId}` : hintId;
 
@@ -88,9 +128,9 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
         </span>
         <input
           ref={firstInputRef}
-          className="coord-form__input"
+          className={`coord-form__input${showKeypad && activeField === 'first' ? ' is-active' : ''}`}
           type="text"
-          inputMode="decimal"
+          inputMode={showKeypad ? 'none' : 'decimal'}
           autoComplete="off"
           spellCheck="false"
           placeholder="?"
@@ -100,6 +140,7 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
           aria-errormessage={error ? errorId : undefined}
           value={first}
           onChange={handleChange(setFirst)}
+          onFocus={() => setActiveField('first')}
           disabled={disabled}
         />
         <span className="coord-form__comma" aria-hidden="true">
@@ -107,9 +148,9 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
         </span>
         <input
           ref={secondInputRef}
-          className="coord-form__input"
+          className={`coord-form__input${showKeypad && activeField === 'second' ? ' is-active' : ''}`}
           type="text"
-          inputMode="decimal"
+          inputMode={showKeypad ? 'none' : 'decimal'}
           autoComplete="off"
           spellCheck="false"
           placeholder="?"
@@ -119,6 +160,7 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
           aria-errormessage={error ? errorId : undefined}
           value={second}
           onChange={handleChange(setSecond)}
+          onFocus={() => setActiveField('second')}
           disabled={disabled}
         />
         <span className="coord-form__paren" aria-hidden="true">
@@ -132,6 +174,16 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
         <p className="coord-form__error" id={errorId} role="alert">
           {error}
         </p>
+      )}
+      {showKeypad && (
+        <CoordinateKeypad
+          activeField={activeField}
+          disabled={disabled}
+          onSelectField={handleSelectField}
+          onDigit={handleDigit}
+          onToggleSign={handleToggleSign}
+          onBackspace={handleBackspace}
+        />
       )}
     </form>
   );

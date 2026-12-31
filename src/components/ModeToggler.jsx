@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { GRID_MODE_LIST } from '../lib/constants';
 
 /** Segmented control for Big squares (±5, default) vs Little squares (±10). */

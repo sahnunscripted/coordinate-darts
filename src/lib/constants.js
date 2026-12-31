@@ -1,4 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+
 export const POINTS_PER_POP = 10;
+
+// Transformation Wizard awards the same points per solved puzzle.
+export const TRANSFORM_POINTS = 10;
+
+// The About / tutoring tab is hidden for now; set to true to show it again.
+export const SHOW_ABOUT = false;
 
 // The two grid sizes. "Big squares" is the default and covers -5..5 on both
 // axes (so each square is large); "Little squares" covers -10..10.
@@ -37,4 +45,10 @@ export const STORAGE_KEYS = {
   hits: 'coordinate-darts:hits',
   misses: 'coordinate-darts:misses',
   streak: 'coordinate-darts:streak',
+  transformMuted: 'transformation-wizard:muted',
+  transformScore: 'transformation-wizard:score',
+  transformHighScore: 'transformation-wizard:high-score',
+  transformSolved: 'transformation-wizard:solved',
+  transformMisses: 'transformation-wizard:misses',
+  transformStreak: 'transformation-wizard:streak',
 };

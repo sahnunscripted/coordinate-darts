@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // The board is drawn in an 800 x 800 SVG viewBox. The square plot area sits
 // inside margins that leave room for tick labels, axis arrows and balloons.
 export const VIEW_SIZE = 800;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 import { POINTS_PER_POP } from '../lib/constants';
 import { formatPoint } from '../lib/game';
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 // Sound effects are synthesized with the Web Audio API so the game needs no
 // audio assets. Every entry point is called from a user gesture (click), which
 // lets the browser start/resume the AudioContext without an autoplay warning.
