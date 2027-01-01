@@ -3,15 +3,18 @@
 import { useEffect, useState } from 'react';
 import ChooseGamePage from './components/ChooseGamePage';
 import CoordinateDarts from './components/CoordinateDarts';
+import TransformationsPracticeSet from './components/TransformationsPracticeSet';
 import TransformationWizard from './components/TransformationWizard';
 
 const GAME_ROUTES = {
   'coordinate-darts': CoordinateDarts,
   'transformation-wizard': TransformationWizard,
+  'transformations-practice': TransformationsPracticeSet,
 };
 
-// Hash routes (#/coordinate-darts, #/transformation-wizard) keep the current
-// game in the URL so browser back/forward and direct links work.
+// Hash routes (#/coordinate-darts, #/transformation-wizard,
+// #/transformations-practice) keep the current page in the URL so browser
+// back/forward and direct links work.
 function readRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
   return GAME_ROUTES[hash] ? hash : 'picker';

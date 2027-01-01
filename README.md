@@ -20,9 +20,14 @@ A small React arcade for the coordinate plane. The first thing you see is the
   selections made but the combination wrong and the transformation plays out
   in slow motion, lands where the chosen transformation actually goes, and
   prompts you to try again.
+- **30m Transformations Practice Set** — a 30-minute worksheet: explain
+  translation in your own words, then plot an isosceles right triangle in
+  quadrant 1 and write/plot its reflection across the Y axis. Answers save on
+  the device.
 
-Progress and preferences are saved on the device with `localStorage` per game.
-Both games share a gem-like look and synthesized sound effects.
+Progress, preferences and practice answers are saved on the device with
+`localStorage`. All pages share the same look, and the two games synthesize
+their sound effects.
 
 Built with React (hooks only, plain JSX — no TypeScript) and Vite. No UI
 framework or external assets; icons, graphics and sounds are all generated in
@@ -47,6 +52,7 @@ using hash routes, so browser Back/Forward and direct links work:
 | `#/` (or no hash) | Choose a Game |
 | `#/coordinate-darts` | Coordinate Darts |
 | `#/transformation-wizard` | Transformation Wizard |
+| `#/transformations-practice` | 30m Transformations Practice Set |
 
 Every game page has an **← All games** link back to the picker.
 
@@ -121,6 +127,37 @@ Notes:
 - **New game** zeroes score, solved, misses and streak while keeping the best
   score and sound preference.
 
+## 30m Transformations Practice Set
+
+A single-page worksheet with three questions:
+
+1. **Explain translation** — "Write down how you would explain what a
+   Translation is to your Grandmother." Free-text answer, saved on the device
+   as you type.
+2. **Translation vs. transformation** — "What's the relationship between a
+   translation and a transformation?" Free-text answer, saved on the device as
+   you type.
+3. **Reflect an isosceles right triangle** — "Draw an isosceles right triangle
+   in quadrant 1 (+x, +y), write down the coordinates for A, B and C. Then,
+   reflect the triangle across the Y axis and draw A′B′C′ and also write down
+   the coordinates for A′, B′ and C′."
+
+The page provides a −7…7 coordinate plane and twelve labelled coordinate
+boxes (A, B, C, A′, B′ and C′, each with x and y). Typed points are plotted
+live — a triangle appears once all three of its vertices are valid integers on
+the board, and single points show as soon as they are entered. **Check my
+work** verifies:
+
+- all six points have whole-number coordinates between −7 and 7;
+- A, B and C are three different points in quadrant 1 (`x > 0`, `y > 0`);
+- ABC is an isosceles right triangle (two equal sides and a 90° angle);
+- A′B′C′ matches the Y-axis reflection point-for-point: `(x, y)` becomes
+  `(−x, y)`.
+
+Feedback explains the first rule that isn't met yet; a correct check turns
+the reflected outline solid green. Editing any coordinate clears the old
+feedback. All answers persist in `localStorage` under `practice-set:answers`.
+
 ## Sound
 
 Sound effects are synthesized with the Web Audio API (`src/lib/sound.js`): a
@@ -144,6 +181,7 @@ Transformation Wizard keys use `transformation-wizard:`.
 | `transformation-wizard:muted` | transformation sound toggle |
 | `transformation-wizard:score`, `solved`, `misses`, `streak` | transformation current game |
 | `transformation-wizard:high-score` | transformation best score ever |
+| `practice-set:answers` | practice set explanation and coordinate answers |
 
 Darts **New game** zeroes the current score, hits, misses and streak while
 keeping the best score, mode and sound preference. Transformation Wizard's
@@ -176,6 +214,10 @@ keeping the best score, mode and sound preference. Transformation Wizard's
   are announced in a visually hidden live region. Visual state (correct,
   wrong, selected) is paired with text in the feedback box, never colour
   alone.
+- **Practice set:** every coordinate box has an accessible name (`A
+  x-coordinate`, `A′ y-coordinate`, …); the check feedback is a live region;
+  the plane's accessible name lists the points currently plotted; editing a
+  coordinate clears stale feedback.
 - **Mobile keypad:** on narrow or touch devices the native keyboard is
   suppressed (`inputMode="none"`) and the on-screen keypad is shown instead.
   Its keys are real buttons with accessible names; the minus key toggles the
@@ -224,6 +266,10 @@ src/
     CoordinateDarts.jsx       Coordinate Darts page: state, timers, handlers, layout
     TransformationWizard.jsx   Transformation Wizard page: puzzle state, cards, scoring
     TransformPlane.jsx        SVG plane with source triangle, dashed target and moving triangle
+    TransformationsPracticeSet.jsx  Practice worksheet: explanation, coordinate inputs, check
+    PracticePlane.jsx         Practice-set plane with live ABC/A′B′C′ plotting
+    PlaneBackdrop.jsx         Shared grid, axes, along-axis ticks and x/y labels
+    PlottedTriangle.jsx       Shared plotted polygon with vertex dots and labels
     AboutPanel.jsx            About tab copy + tutoring offer and email CTA
     CoordinatePlane.jsx       SVG plane: grid, X/Y axes, tick labels, pieces
     CoordinateEntry.jsx       Unlabelled coordinate boxes + Throw button (form)
@@ -246,6 +292,15 @@ src/
     transformations.js        Transformation definitions, puzzle generator, animation paths
     sound.js                  Web Audio pop and whiff effects
 ```
+
+### Shared plane pieces
+
+- `PlaneBackdrop.jsx` draws the surface, grid, axes, arrows, origin dot and
+  textbook-style along-axis labels for every plane (Darts, Wizard and
+  Practice). It labels every grid line up to ±7; on the ±10 Darts board it
+  labels every even grid line so the 21 along-axis labels never crowd.
+- `PlottedTriangle.jsx` draws a labelled polygon with vertex dots; it is
+  shared by the Wizard animation and the practice plane.
 
 ### How hit detection, entry and positioning work
 

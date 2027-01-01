@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Two coordinate-plane games: Coordinate Darts (pop balloons on grid intersections) and Transformation Wizard (match triangles by transformation).",
+  "description": "Coordinate-plane arcade: Coordinate Darts, Transformation Wizard and a 30m Transformations Practice Set.",
   "license": "Apache-2.0",
   "scripts": {
     "dev": "vite",

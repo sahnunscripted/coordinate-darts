@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import BrandHeading from './BrandHeading';
-import { DartsThumbnail, TransformThumbnail } from './GameThumbnails';
+import {
+  DartsThumbnail,
+  PracticeThumbnail,
+  TransformThumbnail,
+} from './GameThumbnails';
 
 const GAMES = [
   {
@@ -25,6 +29,17 @@ const GAMES = [
     tags: ['Reflection', 'Translation', 'Rotation', 'Dilation'],
     cta: 'Play Transformation Wizard',
     Thumbnail: TransformThumbnail,
+  },
+  {
+    id: 'transformations-practice',
+    href: '#/transformations-practice',
+    index: '03',
+    title: '30m Transformations Practice Set',
+    description:
+      'A 30-minute practice set: explain translation in your own words, relate translation to transformation, then plot an isosceles right triangle in quadrant 1 and reflect it across the Y axis.',
+    tags: ['Translation', 'Isosceles right triangles', 'Reflection'],
+    cta: 'Start the practice set',
+    Thumbnail: PracticeThumbnail,
   },
 ];
 

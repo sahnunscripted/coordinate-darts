@@ -124,6 +124,99 @@ export function DartsThumbnail() {
   );
 }
 
+/** Thumbnail illustration for the 30m Transformations Practice Set. */
+export function PracticeThumbnail() {
+  const idPrefix = `thumb-practice-${cleanId(useId())}`;
+
+  return (
+    <svg
+      className="thumb-svg"
+      viewBox="0 0 400 220"
+      role="img"
+      aria-label="Transformations Practice Set thumbnail: a right triangle in quadrant 1 reflected across the y-axis, with a 30 minute badge."
+    >
+      <GridBackdrop idPrefix={idPrefix} />
+
+      {/* 30 minute badge */}
+      <rect x="18" y="16" width="62" height="26" rx="13" fill="#8fd8ff" />
+      <text
+        x="49"
+        y="30"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fill="#06101f"
+        fontFamily="ui-monospace, monospace"
+        fontWeight="800"
+        fontSize="14"
+      >
+        30m
+      </text>
+
+      {/* Reflected triangle A'B'C' in the second quadrant, dashed amber */}
+      <path
+        d="M168 96 L88 96 L168 56 Z"
+        fill="rgba(255, 209, 102, 0.12)"
+        stroke="#ffd166"
+        strokeWidth="3"
+        strokeLinejoin="round"
+        strokeDasharray="8 7"
+        strokeLinecap="round"
+      />
+      {[
+        { x: 168, y: 96, label: 'A′', lx: 11, ly: 9 },
+        { x: 88, y: 96, label: 'B′', lx: -11, ly: 9 },
+        { x: 168, y: 56, label: 'C′', lx: 11, ly: -9 },
+      ].map((v) => (
+        <g key={v.label}>
+          <circle cx={v.x} cy={v.y} r="3.2" fill="#0a162e" stroke="#ffd166" strokeWidth="1.8" />
+          <text
+            x={v.x + v.lx}
+            y={v.y + v.ly}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#ffe3a3"
+            fontFamily="ui-monospace, monospace"
+            fontWeight="700"
+            fontSize="13"
+          >
+            {v.label}
+          </text>
+        </g>
+      ))}
+
+      {/* Source triangle ABC in the first quadrant, solid blue */}
+      <path
+        d="M232 96 L312 96 L232 56 Z"
+        fill="rgba(124, 199, 255, 0.22)"
+        stroke="#8fd8ff"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {[
+        { x: 232, y: 96, label: 'A', lx: -10, ly: 9 },
+        { x: 312, y: 96, label: 'B', lx: 10, ly: 9 },
+        { x: 232, y: 56, label: 'C', lx: -10, ly: -9 },
+      ].map((v) => (
+        <g key={v.label}>
+          <circle cx={v.x} cy={v.y} r="4" fill="#eaf6ff" stroke="#8fd8ff" strokeWidth="2" />
+          <text
+            x={v.x + v.lx}
+            y={v.y + v.ly}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="#d9ecff"
+            fontFamily="ui-monospace, monospace"
+            fontWeight="700"
+            fontSize="13"
+          >
+            {v.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** Thumbnail illustration for Transformation Wizard. */
 export function TransformThumbnail() {
   const idPrefix = `thumb-transform-${cleanId(useId())}`;

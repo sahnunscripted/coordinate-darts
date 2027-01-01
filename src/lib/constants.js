@@ -51,4 +51,5 @@ export const STORAGE_KEYS = {
   transformSolved: 'transformation-wizard:solved',
   transformMisses: 'transformation-wizard:misses',
   transformStreak: 'transformation-wizard:streak',
+  practiceAnswers: 'practice-set:answers',
 };
