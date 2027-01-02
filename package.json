@@ -1,9 +1,9 @@
 {
-  "name": "coordinate-darts",
+  "name": "math-pinata",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Coordinate-plane arcade: Coordinate Darts, Transformation Wizard and a 30m Transformations Practice Set.",
+  "description": "Math Pinata — a coordinate-plane math arcade: Coordinate Darts, Transformation Wizard and a 30m Transformations Practice Set.",
   "license": "Apache-2.0",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.4.0",

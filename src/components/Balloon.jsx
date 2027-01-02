@@ -31,13 +31,13 @@ export default function Balloon({ cx, cy, unit, color }) {
         </defs>
 
         <path
-          className="balloon__string"
+          className="balloon-string"
           d={`M 0 ${knotY} C ${0.08 * unit} ${knotY + 0.045 * unit}, ${-0.07 * unit} ${
             knotY + 0.11 * unit
           }, ${0.015 * unit} ${stringEndY}`}
         />
         <ellipse
-          className="balloon__body"
+          className="balloon-body"
           cx="0"
           cy="0"
           rx={rx}
@@ -45,7 +45,7 @@ export default function Balloon({ cx, cy, unit, color }) {
           fill={`url(#${gradientId})`}
         />
         <path
-          className="balloon__knot"
+          className="balloon-knot"
           d={`M ${-0.075 * unit} ${ry - 1.5} L 0 ${knotY} L ${0.075 * unit} ${ry - 1.5} Z`}
           fill={color.dark}
         />

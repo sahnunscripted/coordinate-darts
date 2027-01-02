@@ -7,14 +7,12 @@ import FeedbackBox from './FeedbackBox';
 import Scoreboard from './Scoreboard';
 import ModeToggler from './ModeToggler';
 import SoundToggler from './SoundToggler';
-import BrandHeading from './BrandHeading';
-import AboutPanel from './AboutPanel';
+import GameHeaderControls from '../app/GameHeaderControls';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import {
   DEFAULT_MODE,
   GRID_MODES,
   POINTS_PER_POP,
-  SHOW_ABOUT,
   STORAGE_KEYS,
 } from '../lib/constants';
 import { createBalloon, isHit } from '../lib/game';
@@ -24,11 +22,6 @@ import { playPop, playWhiff, primeAudio } from '../lib/sound';
 const NEXT_BALLOON_DELAY_MS = 640;
 const BURST_DURATION_MS = 520;
 const FLIGHT_DURATION_MS = 1600;
-
-const TABS = [
-  { id: 'play', label: 'Play' },
-  ...(SHOW_ABOUT ? [{ id: 'about', label: 'About' }] : []),
-];
 
 // The dart's slow-motion flight is skippable for reduced-motion users.
 function dartFlightDuration() {
@@ -58,12 +51,10 @@ export default function CoordinateDarts() {
   const [flying, setFlying] = useState(false);
   const [burst, setBurst] = useState(null);
   const [feedback, setFeedback] = useState({ tone: 'idle', stamp: 0 });
-  const [activeTab, setActiveTab] = useState('play');
   const stampRef = useRef(0);
   const spawnTimerRef = useRef(null);
   const burstTimerRef = useRef(null);
   const flightTimerRef = useRef(null);
-  const tablistRef = useRef(null);
 
   const nextStamp = () => {
     stampRef.current += 1;
@@ -185,82 +176,15 @@ export default function CoordinateDarts() {
     setMuted((value) => !value);
   };
 
-  const handleTabKeyDown = (event) => {
-    if (TABS.length < 2) return;
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    event.preventDefault();
-
-    const index = TABS.findIndex((tab) => tab.id === activeTab);
-    let nextIndex = index;
-    if (event.key === 'ArrowRight') nextIndex = (index + 1) % TABS.length;
-    if (event.key === 'ArrowLeft') nextIndex = (index - 1 + TABS.length) % TABS.length;
-    if (event.key === 'Home') nextIndex = 0;
-    if (event.key === 'End') nextIndex = TABS.length - 1;
-
-    const nextId = TABS[nextIndex].id;
-    setActiveTab(nextId);
-    tablistRef.current?.querySelectorAll('[role="tab"]')[nextIndex]?.focus();
-  };
-
   return (
-    <div className="app">
-      <a className="skip-link" href="#main">
-        Skip to main content
-      </a>
-      <header className="topbar">
-        <div className="brand">
-          <BrandHeading />
-          <div>
-            <a className="back-link" href="#/">
-              ← All games
-            </a>
-            <h1>
-              Coordinate <span className="brand__accent">Darts</span>
-            </h1>
-            <p>Pop the balloons where the grid lines cross.</p>
-          </div>
-        </div>
+    <>
+      <GameHeaderControls>
+        <ModeToggler mode={modeId} onChange={handleModeChange} />
+        <SoundToggler muted={muted} onToggle={handleToggleSound} />
+      </GameHeaderControls>
 
-        <div className="topbar__controls">
-          <ModeToggler mode={modeId} onChange={handleModeChange} />
-          <SoundToggler muted={muted} onToggle={handleToggleSound} />
-        </div>
-      </header>
-
-      {TABS.length > 1 && (
-        <div className="tablist" role="tablist" aria-label="Sections" ref={tablistRef}>
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              id={`tab-${tab.id}`}
-              className="tab"
-              aria-selected={activeTab === tab.id}
-              aria-controls={`panel-${tab.id}`}
-              tabIndex={activeTab === tab.id ? 0 : -1}
-              onClick={() => setActiveTab(tab.id)}
-              onKeyDown={handleTabKeyDown}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <main id="main" className="main" tabIndex={-1}>
-        <div
-          className="layout"
-          {...(TABS.length > 1
-            ? {
-                id: 'panel-play',
-                role: 'tabpanel',
-                'aria-labelledby': 'tab-play',
-                hidden: activeTab !== 'play',
-              }
-            : {})}
-        >
-          <section className="board-card" aria-label="Game board">
+      <div className="layout">
+        <section className="board-card" aria-label="Game board">
             <FeedbackBox
               tone={feedback.tone}
               balloon={balloon}
@@ -312,21 +236,8 @@ export default function CoordinateDarts() {
                 </li>
               </ol>
             </section>
-          </aside>
-        </div>
-
-        {SHOW_ABOUT && (
-          <div
-            className="about-layout"
-            id="panel-about"
-            role="tabpanel"
-            aria-labelledby="tab-about"
-            hidden={activeTab !== 'about'}
-          >
-            <AboutPanel />
-          </div>
-        )}
-      </main>
-    </div>
+        </aside>
+      </div>
+    </>
   );
 }

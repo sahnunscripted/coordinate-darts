@@ -29,7 +29,7 @@ export default function Dart({ cx, cy, durationMs = 1600 }) {
       aria-hidden="true"
     >
       <g transform={`translate(${cx} ${cy}) rotate(${DART_ANGLE_DEG})`}>
-        <g className="dart__body">
+        <g className="dart-body">
           <path d="M0 0 L13 -3.3 L13 3.3 Z" fill="#eef4fd" />
           <path d="M0 0 L13 -3.3 L13 -0.8 Z" fill="#ffffff" opacity="0.65" />
           <rect x="12" y="-3.7" width="17" height="7.4" rx="3.4" fill="#f4b63f" />

@@ -27,8 +27,8 @@ export default function PlaneBackdrop({ range }) {
   const ticks = [];
   for (let value = -range; value <= range; value += 1) ticks.push(value);
 
-  const denseClass = dense ? ' tick-label--dense' : '';
-  const zeroClasses = `tick-label tick-label--axis${denseClass}`;
+  const denseClass = dense ? ' tick-label-dense' : '';
+  const zeroClasses = `tick-label tick-label-axis${denseClass}`;
 
   return (
     <>
@@ -62,14 +62,14 @@ export default function PlaneBackdrop({ range }) {
                 y1={PLOT.top}
                 x2={center + value * unit}
                 y2={PLOT_BOTTOM}
-                className={`grid-line${major ? ' grid-line--major' : ''}`}
+                className={`grid-line${major ? ' grid-line-major' : ''}`}
               />
               <line
                 x1={PLOT.left}
                 y1={middle - value * unit}
                 x2={PLOT_RIGHT}
                 y2={middle - value * unit}
-                className={`grid-line${major ? ' grid-line--major' : ''}`}
+                className={`grid-line${major ? ' grid-line-major' : ''}`}
               />
             </g>
           );
@@ -118,7 +118,7 @@ export default function PlaneBackdrop({ range }) {
         </text>
         {ticks.map((value) => {
           if (value === 0) return null;
-          const classes = `${zeroClasses}${dense && value % 2 !== 0 ? ' tick-label--odd' : ''}`;
+          const classes = `${zeroClasses}${dense && value % 2 !== 0 ? ' tick-label-odd' : ''}`;
           return (
             <g key={`tick-${value}`}>
               <text

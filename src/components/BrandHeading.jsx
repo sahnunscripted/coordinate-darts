@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 
-/** Small logo: a mini coordinate grid with a balloon sitting on an intersection. */
+/** Coordinate Darts logo: a mini coordinate grid with a balloon sitting on an intersection. */
 export default function BrandHeading() {
   const gradientId = `brand-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 

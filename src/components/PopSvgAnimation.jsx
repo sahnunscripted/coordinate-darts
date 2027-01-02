@@ -26,19 +26,19 @@ export default function PopSvgAnimation({ cx, cy, unit, color }) {
       aria-hidden="true"
     >
       <circle
-        className="pop-svg-animation__ring"
+        className="pop-svg-animation-ring"
         r={Math.max(22, unit * 0.62)}
         stroke={color.light}
       />
       <circle
-        className="pop-svg-animation__flash"
+        className="pop-svg-animation-flash"
         r={Math.max(10, unit * 0.3)}
         fill={color.light}
       />
       {particles.map((particle) => (
         <circle
           key={particle.id}
-          className="pop-svg-animation__particle"
+          className="pop-svg-animation-particle"
           r={particle.radius}
           fill={particle.fill}
           style={{

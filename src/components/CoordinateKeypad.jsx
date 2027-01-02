@@ -20,10 +20,10 @@ export default function CoordinateKeypad({
 
   return (
     <div className="keypad" role="group" aria-label="On-screen keypad">
-      <div className="keypad__fields" role="group" aria-label="Coordinate box">
+      <div className="keypad-fields" role="group" aria-label="Coordinate box">
         <button
           type="button"
-          className="keypad__field"
+          className="keypad-field"
           aria-pressed={activeField === 'first'}
           disabled={disabled}
           onMouseDown={keepFocus}
@@ -33,7 +33,7 @@ export default function CoordinateKeypad({
         </button>
         <button
           type="button"
-          className="keypad__field"
+          className="keypad-field"
           aria-pressed={activeField === 'second'}
           disabled={disabled}
           onMouseDown={keepFocus}
@@ -43,12 +43,12 @@ export default function CoordinateKeypad({
         </button>
       </div>
 
-      <div className="keypad__grid">
+      <div className="keypad-grid">
         {DIGITS.map((digit) => (
           <button
             key={digit}
             type="button"
-            className="keypad__key"
+            className="keypad-key"
             disabled={disabled}
             onMouseDown={keepFocus}
             onClick={() => onDigit(digit)}
@@ -58,7 +58,7 @@ export default function CoordinateKeypad({
         ))}
         <button
           type="button"
-          className="keypad__key keypad__key--minus"
+          className="keypad-key keypad-key-minus"
           aria-label="Toggle negative sign"
           disabled={disabled}
           onMouseDown={keepFocus}
@@ -68,7 +68,7 @@ export default function CoordinateKeypad({
         </button>
         <button
           type="button"
-          className="keypad__key"
+          className="keypad-key"
           disabled={disabled}
           onMouseDown={keepFocus}
           onClick={() => onDigit('0')}
@@ -77,7 +77,7 @@ export default function CoordinateKeypad({
         </button>
         <button
           type="button"
-          className="keypad__key keypad__key--backspace"
+          className="keypad-key keypad-key-backspace"
           aria-label="Backspace"
           disabled={disabled}
           onMouseDown={keepFocus}

@@ -37,7 +37,7 @@ export default function PlottedTriangle({ points, range, variant, labels = null,
   const vertices = layoutTriangle(points, range);
   return (
     <g
-      className={`transform-shape transform-shape--${variant}${className ? ` ${className}` : ''}`}
+      className={`transform-shape transform-shape-${variant}${className ? ` ${className}` : ''}`}
       pointerEvents="none"
       aria-hidden="true"
     >

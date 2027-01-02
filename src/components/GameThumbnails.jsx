@@ -50,6 +50,35 @@ function GridBackdrop({ idPrefix }) {
   );
 }
 
+/** Fallback thumbnail for games that do not have custom artwork yet. */
+export function DefaultThumbnail() {
+  const idPrefix = `thumb-default-${cleanId(useId())}`;
+
+  return (
+    <svg
+      className="thumb-svg"
+      viewBox="0 0 400 220"
+      role="img"
+      aria-label="Math game thumbnail: a coordinate grid with math symbols."
+    >
+      <GridBackdrop idPrefix={idPrefix} />
+      <g transform="translate(200 110)">
+        <circle r="44" fill="rgba(124, 199, 255, 0.12)" stroke="#8fd8ff" strokeWidth="2.5" />
+        <path
+          d="M-24 0H24M0 -24V24"
+          stroke="#8fd8ff"
+          strokeWidth="7"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <circle cx="-64" cy="-32" r="6" fill="#ffcf4a" />
+        <circle cx="66" cy="34" r="5" fill="#ff5c9a" />
+        <circle cx="56" cy="-40" r="4" fill="#34d67a" />
+      </g>
+    </svg>
+  );
+}
+
 /** Thumbnail illustration for Coordinate Darts. */
 export function DartsThumbnail() {
   const idPrefix = `thumb-darts-${cleanId(useId())}`;

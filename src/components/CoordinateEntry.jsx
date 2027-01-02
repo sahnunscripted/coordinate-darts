@@ -122,13 +122,13 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
       <p id={hintId} className="sr-only">
         Enter the balloon's two coordinates in order, first then second, and press Throw.
       </p>
-      <div className="coord-form__row">
-        <span className="coord-form__paren" aria-hidden="true">
+      <div className="coord-form-row">
+        <span className="coord-form-paren" aria-hidden="true">
           (
         </span>
         <input
           ref={firstInputRef}
-          className={`coord-form__input${showKeypad && activeField === 'first' ? ' is-active' : ''}`}
+          className={`coord-form-input${showKeypad && activeField === 'first' ? ' is-active' : ''}`}
           type="text"
           inputMode={showKeypad ? 'none' : 'decimal'}
           autoComplete="off"
@@ -143,12 +143,12 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
           onFocus={() => setActiveField('first')}
           disabled={disabled}
         />
-        <span className="coord-form__comma" aria-hidden="true">
+        <span className="coord-form-comma" aria-hidden="true">
           ,
         </span>
         <input
           ref={secondInputRef}
-          className={`coord-form__input${showKeypad && activeField === 'second' ? ' is-active' : ''}`}
+          className={`coord-form-input${showKeypad && activeField === 'second' ? ' is-active' : ''}`}
           type="text"
           inputMode={showKeypad ? 'none' : 'decimal'}
           autoComplete="off"
@@ -163,15 +163,15 @@ export default function CoordinateEntry({ range, disabled, onThrow }) {
           onFocus={() => setActiveField('second')}
           disabled={disabled}
         />
-        <span className="coord-form__paren" aria-hidden="true">
+        <span className="coord-form-paren" aria-hidden="true">
           )
         </span>
-        <button type="submit" className="button coord-form__throw" disabled={disabled}>
+        <button type="submit" className="button coord-form-throw" disabled={disabled}>
           Throw
         </button>
       </div>
       {error && (
-        <p className="coord-form__error" id={errorId} role="alert">
+        <p className="coord-form-error" id={errorId} role="alert">
           {error}
         </p>
       )}

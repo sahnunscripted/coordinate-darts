@@ -16,8 +16,8 @@ export default function ModeToggler({ mode, onChange }) {
             aria-pressed={active}
             onClick={() => onChange(option.id)}
           >
-            <span className="mode-option__label">{option.label}</span>
-            <span className="mode-option__hint">{option.hint}</span>
+            <span className="mode-option-label">{option.label}</span>
+            <span className="mode-option-hint">{option.hint}</span>
           </button>
         );
       })}

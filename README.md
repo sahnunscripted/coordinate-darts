@@ -1,7 +1,8 @@
-# Coordinate Darts & Transformation Wizard
+# Math Pinata
 
-A small React arcade for the coordinate plane. The first thing you see is the
-**Choose a Game** page with a thumbnail for each game:
+Math Pinata is a small React arcade for the coordinate plane — two games and a
+practice set. The first thing you see is the **Choose a Game** page with a
+thumbnail card for each:
 
 - **Coordinate Darts** — balloons appear on exact grid intersections (e.g.
   `(3, 2)` — never in the middle of a square); type the balloon's coordinates
@@ -29,9 +30,9 @@ Progress, preferences and practice answers are saved on the device with
 `localStorage`. All pages share the same look, and the two games synthesize
 their sound effects.
 
-Built with React (hooks only, plain JSX — no TypeScript) and Vite. No UI
-framework or external assets; icons, graphics and sounds are all generated in
-the app.
+Built with React (hooks only, plain JSX — no TypeScript), React Router and
+Vite. No UI framework or external assets; icons, graphics and sounds are all
+generated in the app.
 
 ## Run it
 
@@ -44,17 +45,34 @@ npm run preview  # serve the production build
 
 ## Navigating
 
-The app opens on **Choose a Game**. Each thumbnail card links to its game
-using hash routes, so browser Back/Forward and direct links work:
+The app opens on the **Choose a Game** dashboard at `/`. Routing uses React
+Router with browser paths, so browser Back/Forward and direct links work:
 
 | Route | Page |
 | --- | --- |
-| `#/` (or no hash) | Choose a Game |
-| `#/coordinate-darts` | Coordinate Darts |
-| `#/transformation-wizard` | Transformation Wizard |
-| `#/transformations-practice` | 30m Transformations Practice Set |
+| `/` | Choose a Game dashboard (`GameSelectionDashboard`) |
+| `/games/coordinate-darts` | Coordinate Darts |
+| `/games/coordinate-darts/about` | Coordinate Darts About tab (when `SHOW_ABOUT` is true) |
+| `/games/transformation-wizard` | Transformation Wizard |
+| `/games/transformations-practice` | 30m Transformations Practice Set |
+| `/about` | About Math Pinata (hidden until `SHOW_ABOUT_PAGE = true`) |
+| any other path | Not found page |
 
-Every game page has an **← All games** link back to the picker.
+Every route shares the app-wide header; its Math Pinata brand links back to
+the dashboard. The **Games** nav tab is hidden until `SHOW_GAMES_TAB = true`,
+and **About** appears only when `SHOW_ABOUT_PAGE = true`.
+Game routes render through a shared `GameLayout` (logo, title, subtitle,
+controls slot and optional game-specific tabs). Games with extra tabs declare
+them in `src/games/gameRegistry.jsx` using game-prefixed ids such as
+`coordinate-darts-play` and `coordinate-darts-about`, so game tabs are always
+clearly scoped to their game. Adding a game means adding one registry entry
+and (optionally) its custom thumbnail; the dashboard card, route and game
+header are generated from that entry.
+
+`src/app/router.jsx` holds the complete app route tree — layout, dashboard,
+generated game routes, About and the 404 — via `createBrowserRouter`. Since
+this uses real browser paths, a production static host needs an SPA fallback
+that serves `index.html` for unknown paths.
 
 ## Coordinate Darts — how to play
 
@@ -189,11 +207,11 @@ keeping the best score, mode and sound preference. Transformation Wizard's
 
 ### Accessibility
 
-- **Keyboard:** every control is a native button, input or form; focus rings
-  are always visible and a skip link jumps straight to the main content. Tabs
-  support Left/Right and Home/End keys. Focus returns to the first coordinate
-  box when a dart lands (or the next balloon appears), and validation errors
-  move focus to the field that needs fixing.
+- **Keyboard:** every control is a native button, input, form or link; focus
+  rings are always visible and a skip link jumps straight to the main content.
+  Focus returns to the first coordinate box when a dart lands (or the next
+  balloon appears), and validation errors move focus to the field that needs
+  fixing.
 - **Screen readers:** the feedback box is a `role="status"` live region that
   announces the flight, hit/miss result and every new balloon. Because the
   balloon's on-screen coordinates are part of the challenge, the current
@@ -224,53 +242,75 @@ keeping the best score, mode and sound preference. Transformation Wizard's
   sign of the active box and the First/Second selector keeps focus in the
   chosen box.
 
-## About tab and tutoring
+## About pages and tutoring
 
-The Coordinate Darts About tab is **hidden for now**. Set `SHOW_ABOUT = true`
-in `src/lib/constants.js` to bring it back; while hidden the Play/About tab
-bar is not rendered either.
+Both About surfaces are **hidden for now**:
 
-When shown, the About tab explains the game's goal — making math feel like
-play — and notes that the developer is a private Geometry tutor available for
-hire. It includes a prominent **"Request a free 30-minute intro & diagnostic
-session"** button that opens a pre-filled email to the tutor, plus the email
-address as a plain `mailto:` link.
+- The app-wide **About Math Pinata** page (`/about`) and its **About** nav link
+  are hidden until `SHOW_ABOUT_PAGE = true` in `src/lib/constants.js`; while
+  hidden the `/about` route is not registered.
+- The Coordinate Darts game-specific **About Coordinate Darts** tab
+  (`/games/coordinate-darts/about`, route id `coordinate-darts-about`) is
+  hidden until `SHOW_ABOUT = true`; while hidden the game-specific tab bar is
+  not rendered and its route is not registered.
 
-The contact address is defined once at the top of
-`src/components/AboutPanel.jsx` (`TUTOR_EMAIL`); change it there to use a
-different address.
+Both About surfaces explain the app or game goal and note that the developer
+is a private Geometry tutor available for hire. They use the shared
+`TutoringSessionRequest` component, which includes a prominent **"Request a
+free 30-minute intro & diagnostic session"** button that opens a pre-filled
+email to the tutor, plus the email address as a plain `mailto:` link.
+
+The contact address and session request email content are defined once at the
+top of `src/components/TutoringSessionRequest.jsx` (`TUTOR_EMAIL`,
+`TUTOR_SESSION_REQUEST_SUBJECT`, `TUTOR_SESSION_REQUEST_BODY`); change them
+there to use a different address or request template.
 
 ## License
 
-Coordinate Darts is free and open source software, licensed under the
+Math Pinata is free and open source software, licensed under the
 **Apache License, Version 2.0**. The full, canonical license text is in
 [`LICENSE`](LICENSE), and `package.json` declares `"license": "Apache-2.0"`.
 Source files carry SPDX identifiers.
 
 You are free to use, copy, modify, merge, publish, distribute, sublicense and
-sell copies of the game and derivative works, including for commercial use,
-provided you keep the license notices, state significant changes, and comply
-with the patent and trademark terms of the license. The software is provided
-"as is", without warranty of any kind. See `LICENSE` for the exact terms.
+sell copies of the app and its games and derivative works, including for
+commercial use, provided you keep the license notices, state significant
+changes, and comply with the patent and trademark terms of the license. The
+software is provided "as is", without warranty of any kind. See `LICENSE` for
+the exact terms.
 
 ## Project structure
 
 ```
 src/
   main.jsx                    React entry (StrictMode)
-  App.jsx                     Hash router: Choose a Game / Coordinate Darts / Transformation Wizard
+  App.jsx                     React Router provider
   styles.css                  Theme, responsive layout, SVG + keyframe animations
+  app/
+    AppLayout.jsx             Shared shell: header, primary nav, skip link, outlet
+    AppNavigation.jsx         Optional app-wide navigation (Games / About when enabled)
+    GameLayout.jsx            Shared game header, controls slot and game tabs
+    GameHeaderControls.jsx    Portals game controls into the shared game header
+    routePaths.js             Route ids and URL builders
+    router.jsx                Complete route tree: dashboard, games, About, 404
+  games/
+    gameRegistry.jsx          Game metadata, components, thumbnails and tabs
+  pages/
+    GameSelectionDashboard.jsx  "Choose a Game" dashboard with thumbnail cards
+    AboutPage.jsx             App-wide About Math Pinata page
+    NotFoundPage.jsx          404 page for unknown routes
   components/
-    ChooseGamePage.jsx        "Choose a Game" landing page with both thumbnail cards
-    GameThumbnails.jsx        Static SVG thumbnails for the two games
-    CoordinateDarts.jsx       Coordinate Darts page: state, timers, handlers, layout
-    TransformationWizard.jsx   Transformation Wizard page: puzzle state, cards, scoring
+    GameThumbnail.jsx         Dispatches game artwork from registry or fallback
+    GameThumbnails.jsx        Static SVG thumbnails + generic fallback artwork
+    CoordinateDarts.jsx       Coordinate Darts content: state, timers, handlers
+    TransformationWizard.jsx  Transformation Wizard content: puzzle state, scoring
     TransformPlane.jsx        SVG plane with source triangle, dashed target and moving triangle
     TransformationsPracticeSet.jsx  Practice worksheet: explanation, coordinate inputs, check
     PracticePlane.jsx         Practice-set plane with live ABC/A′B′C′ plotting
     PlaneBackdrop.jsx         Shared grid, axes, along-axis ticks and x/y labels
     PlottedTriangle.jsx       Shared plotted polygon with vertex dots and labels
-    AboutPanel.jsx            About tab copy + tutoring offer and email CTA
+    AboutPanel.jsx            Coordinate Darts game-specific About tab (hidden)
+    TutoringSessionRequest.jsx     Tutoring offer card + session request mailto UI
     CoordinatePlane.jsx       SVG plane: grid, X/Y axes, tick labels, pieces
     CoordinateEntry.jsx       Unlabelled coordinate boxes + Throw button (form)
     CoordinateKeypad.jsx      Touch keypad with digits, prominent minus and backspace
@@ -281,12 +321,13 @@ src/
     Scoreboard.jsx            Score, best, accuracy, streak, hits/solved, misses, New game
     ModeToggler.jsx           Big squares / Little squares segmented control
     SoundToggler.jsx          Mute/unmute button
-    BrandHeading.jsx          Header logo
+    BrandHeading.jsx          Coordinate Darts logo (balloon on a grid)
+    MathPinataLogo.jsx        Math Pinata app logo (striped piñata star)
   hooks/
     useLocalStorage.js        useState mirrored to localStorage (fails safe)
     useMediaQuery.js          Subscribes to CSS media queries for JS behavior
   lib/
-    constants.js              Grid modes, colors, points, storage keys, SHOW_ABOUT
+    constants.js              Grid modes, colors, points, storage keys, About flags
     geometry.js               Plot geometry, pixel ↔ plane conversion, hit radius
     game.js                   Balloon spawning, hit test, coordinate formatting
     transformations.js        Transformation definitions, puzzle generator, animation paths

@@ -5,7 +5,15 @@ export const POINTS_PER_POP = 10;
 // Transformation Wizard awards the same points per solved puzzle.
 export const TRANSFORM_POINTS = 10;
 
-// The About / tutoring tab is hidden for now; set to true to show it again.
+// The Games navigation tab is hidden for now. Set to true to show it again.
+export const SHOW_GAMES_TAB = false;
+
+// The app-wide About page and its navigation link are hidden for now.
+// Set to true to show them again.
+export const SHOW_ABOUT_PAGE = false;
+
+// The Coordinate Darts game-specific About tab is hidden for now.
+// Set to true to show it again.
 export const SHOW_ABOUT = false;
 
 // The two grid sizes. "Big squares" is the default and covers -5..5 on both

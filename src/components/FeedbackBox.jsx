@@ -89,17 +89,17 @@ export default function FeedbackBox({ tone, balloon, streak, stamp, flying }) {
 
   return (
     <div
-      className={`feedback-box feedback-box--${tone}`}
+      className={`feedback-box feedback-box-${tone}`}
       role="status"
       aria-live="polite"
       aria-atomic="true"
     >
-      <span className="feedback-box__icon" aria-hidden="true">
+      <span className="feedback-box-icon" aria-hidden="true">
         <ToneIcon tone={tone} />
       </span>
-      <div className="feedback-box__body" key={stamp}>
-        <p className="feedback-box__title">{title}</p>
-        <p className="feedback-box__detail">{detail}</p>
+      <div className="feedback-box-body" key={stamp}>
+        <p className="feedback-box-title">{title}</p>
+        <p className="feedback-box-detail">{detail}</p>
         {balloon && !flying && (
           <p className="sr-only">{`Balloon is at ${formatPoint(balloon.x, balloon.y)}.`}</p>
         )}

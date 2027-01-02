@@ -13,7 +13,7 @@ const LABEL_DY = -16;
 function PartialPoints({ points, labels, variant, range }) {
   return (
     <g
-      className={`transform-shape transform-shape--${variant}`}
+      className={`transform-shape transform-shape-${variant}`}
       pointerEvents="none"
       aria-hidden="true"
     >

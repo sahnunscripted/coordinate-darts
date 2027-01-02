@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useEffect, useRef, useState } from 'react';
-import BrandHeading from './BrandHeading';
+import GameHeaderControls from '../app/GameHeaderControls';
 import Scoreboard from './Scoreboard';
 import SoundToggler from './SoundToggler';
 import TransformPlane from './TransformPlane';
@@ -82,17 +82,17 @@ function FeedbackIcon({ tone }) {
 function TransformFeedback({ feedback }) {
   return (
     <div
-      className={`feedback-box feedback-box--${feedback.tone}`}
+      className={`feedback-box feedback-box-${feedback.tone}`}
       role="status"
       aria-live="polite"
       aria-atomic="true"
     >
-      <span className="feedback-box__icon" aria-hidden="true">
+      <span className="feedback-box-icon" aria-hidden="true">
         <FeedbackIcon tone={feedback.tone} />
       </span>
-      <div className="feedback-box__body" key={feedback.stamp}>
-        <p className="feedback-box__title">{feedback.title}</p>
-        <p className="feedback-box__detail">{feedback.detail}</p>
+      <div className="feedback-box-body" key={feedback.stamp}>
+        <p className="feedback-box-title">{feedback.title}</p>
+        <p className="feedback-box-detail">{feedback.detail}</p>
       </div>
     </div>
   );
@@ -338,36 +338,16 @@ export default function TransformationWizard() {
       : `Chosen: ${chosenDetail?.label ?? ''} — watch where it lands.`;
 
   return (
-    <div className="app">
-      <a className="skip-link" href="#main">
-        Skip to main content
-      </a>
-
-      <header className="topbar">
-        <div className="brand">
-          <BrandHeading />
-          <div>
-            <a className="back-link" href="#/">
-              ← All games
-            </a>
-            <h1>
-              Transformation <span className="brand__accent">Wizard</span>
-            </h1>
-            <p>Transform the triangle onto the dashed outline.</p>
-          </div>
-        </div>
-
-        <div className="topbar__controls">
-          <SoundToggler muted={muted} onToggle={handleToggleSound} />
-        </div>
-      </header>
+    <>
+      <GameHeaderControls>
+        <SoundToggler muted={muted} onToggle={handleToggleSound} />
+      </GameHeaderControls>
 
       <p className="sr-only" aria-live="polite">
         {`New puzzle. ${describePuzzle(puzzle)}`}
       </p>
 
-      <main id="main" className="main" tabIndex={-1}>
-        <div className="layout">
+      <div className="layout">
           <section className="board-card" aria-label="Transformation puzzle">
             <TransformFeedback feedback={feedback} />
 
@@ -375,11 +355,11 @@ export default function TransformationWizard() {
 
             <div className="transform-cards">
               <section className="choice-card" aria-labelledby="transform-type-heading">
-                <div className="choice-card__head">
-                  <span className="choice-card__step">Step 1</span>
+                <div className="choice-card-head">
+                  <span className="choice-card-step">Step 1</span>
                   <h2 id="transform-type-heading">Transformation type</h2>
                 </div>
-                <p className="choice-card__prompt">{typePrompt}</p>
+                <p className="choice-card-prompt">{typePrompt}</p>
                 <div
                   className="choice-grid"
                   role="group"
@@ -400,8 +380,8 @@ export default function TransformationWizard() {
                         aria-pressed={isPicked}
                         onClick={() => handleTypeSelect(type.id)}
                       >
-                        <span className="choice-option__label">{type.label}</span>
-                        <span className="choice-option__hint">{type.hint}</span>
+                        <span className="choice-option-label">{type.label}</span>
+                        <span className="choice-option-hint">{type.hint}</span>
                       </button>
                     );
                   })}
@@ -412,24 +392,24 @@ export default function TransformationWizard() {
                 className={`choice-card${detailsLocked ? ' is-locked' : ''}`}
                 aria-labelledby="transform-details-heading"
               >
-                <div className="choice-card__head">
-                  <span className="choice-card__step">Step 2</span>
+                <div className="choice-card-head">
+                  <span className="choice-card-step">Step 2</span>
                   <h2 id="transform-details-heading">Transformation details</h2>
                 </div>
-                <p className="choice-card__prompt">{detailsPrompt}</p>
+                <p className="choice-card-prompt">{detailsPrompt}</p>
                 {detailsLocked ? (
-                  <p className="choice-card__placeholder">
+                  <p className="choice-card-placeholder">
                     Locked — choose the transformation type first.
                   </p>
                 ) : (
                   <div
-                    className="choice-grid choice-grid--details"
+                    className="choice-grid choice-grid-details"
                     role="group"
                     aria-label="Transformation detail choices"
                   >
                     {puzzle.detailOptions.map((detail) => {
                       const isPicked = chosenDetail?.id === detail.id;
-                      const classes = ['choice-option', 'choice-option--detail'];
+                      const classes = ['choice-option', 'choice-option-detail'];
                       if (isPicked) {
                         classes.push(detailsSettled ? `is-${outcome}` : 'is-selected');
                       }
@@ -443,7 +423,7 @@ export default function TransformationWizard() {
                           aria-pressed={isPicked}
                           onClick={() => handleDetailSelect(detail)}
                         >
-                          <span className="choice-option__label">{detail.label}</span>
+                          <span className="choice-option-label">{detail.label}</span>
                         </button>
                       );
                     })}
@@ -491,8 +471,7 @@ export default function TransformationWizard() {
               </ol>
             </section>
           </aside>
-        </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

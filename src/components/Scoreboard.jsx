@@ -28,17 +28,17 @@ export default function Scoreboard({
 
   return (
     <section className="scoreboard" aria-label="Scoreboard">
-      <div className="scoreboard__hero">
+      <div className="scoreboard-hero">
         <span className="eyebrow">Score</span>
-        <strong key={score} className="scoreboard__score">
+        <strong key={score} className="scoreboard-score">
           {score}
         </strong>
-        <span className="scoreboard__best">
+        <span className="scoreboard-best">
           Best <b>{highScore}</b>
         </span>
       </div>
 
-      <dl className="scoreboard__stats">
+      <dl className="scoreboard-stats">
         {stats.map((stat) => (
           <div key={stat.label} className="stat">
             <dt>{stat.label}</dt>
@@ -63,7 +63,7 @@ export default function Scoreboard({
         New game
       </button>
 
-      <p className="scoreboard__note">
+      <p className="scoreboard-note">
         {note ??
           `Each balloon is worth ${POINTS_PER_POP} points. Your progress is saved on this device.`}
       </p>

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { useState } from 'react';
-import BrandHeading from './BrandHeading';
 import PracticePlane from './PracticePlane';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { STORAGE_KEYS } from '../lib/constants';
@@ -156,31 +155,10 @@ export default function TransformationsPracticeSet() {
   const correct = result?.tone === 'hit';
 
   return (
-    <div className="app">
-      <a className="skip-link" href="#main">
-        Skip to main content
-      </a>
-
-      <header className="topbar">
-        <div className="brand">
-          <BrandHeading />
-          <div>
-            <a className="back-link" href="#/">
-              ← All games
-            </a>
-            <h1>
-              30m Transformations <span className="brand__accent">Practice Set</span>
-            </h1>
-            <p>Three questions to work through at your own pace.</p>
-          </div>
-        </div>
-      </header>
-
-      <main id="main" className="main" tabIndex={-1}>
-        <div className="practice-stack">
-          <section className="practice-card" aria-labelledby="practice-q1">
-            <div className="choice-card__head">
-              <span className="choice-card__step">Question 1</span>
+    <div className="practice-stack">
+      <section className="practice-card" aria-labelledby="practice-q1">
+            <div className="choice-card-head">
+              <span className="choice-card-step">Question 1</span>
               <h2 id="practice-q1">Explain translation in your own words</h2>
             </div>
             <p className="practice-question">
@@ -201,8 +179,8 @@ export default function TransformationsPracticeSet() {
           </section>
 
           <section className="practice-card" aria-labelledby="practice-q2">
-            <div className="choice-card__head">
-              <span className="choice-card__step">Question 2</span>
+            <div className="choice-card-head">
+              <span className="choice-card-step">Question 2</span>
               <h2 id="practice-q2">What's the relationship between a translation and a transformation?</h2>
             </div>
             <p className="practice-question">
@@ -224,8 +202,8 @@ export default function TransformationsPracticeSet() {
           </section>
 
           <section className="practice-card" aria-labelledby="practice-q3">
-            <div className="choice-card__head">
-              <span className="choice-card__step">Question 3</span>
+            <div className="choice-card-head">
+              <span className="choice-card-step">Question 3</span>
               <h2 id="practice-q3">Reflect an isosceles right triangle</h2>
             </div>
             <p className="practice-question">
@@ -258,12 +236,12 @@ export default function TransformationsPracticeSet() {
                           <span className="practice-point-label" aria-hidden="true">
                             {label}
                           </span>
-                          <span className="coord-form__paren" aria-hidden="true">
+                          <span className="coord-form-paren" aria-hidden="true">
                             (
                           </span>
                           <input
                             type="text"
-                            className="coord-form__input"
+                            className="coord-form-input"
                             aria-label={`${label} x-coordinate`}
                             placeholder="x"
                             autoComplete="off"
@@ -274,12 +252,12 @@ export default function TransformationsPracticeSet() {
                               updateCoordinate(group.id, key, 0, event.target.value)
                             }
                           />
-                          <span className="coord-form__comma" aria-hidden="true">
+                          <span className="coord-form-comma" aria-hidden="true">
                             ,
                           </span>
                           <input
                             type="text"
-                            className="coord-form__input"
+                            className="coord-form-input"
                             aria-label={`${label} y-coordinate`}
                             placeholder="y"
                             autoComplete="off"
@@ -290,7 +268,7 @@ export default function TransformationsPracticeSet() {
                               updateCoordinate(group.id, key, 1, event.target.value)
                             }
                           />
-                          <span className="coord-form__paren" aria-hidden="true">
+                          <span className="coord-form-paren" aria-hidden="true">
                             )
                           </span>
                         </div>
@@ -301,7 +279,7 @@ export default function TransformationsPracticeSet() {
 
                 <button
                   type="button"
-                  className="button button--primary"
+                  className="button button-primary"
                   onClick={() => setResult(checkWork(abc, image, range))}
                 >
                   Check my work
@@ -309,7 +287,7 @@ export default function TransformationsPracticeSet() {
 
                 {result && (
                   <p
-                    className={`practice-feedback practice-feedback--${result.tone}`}
+                    className={`practice-feedback practice-feedback-${result.tone}`}
                     role="status"
                     aria-live="polite"
                   >
@@ -319,8 +297,6 @@ export default function TransformationsPracticeSet() {
               </div>
             </div>
           </section>
-        </div>
-      </main>
     </div>
   );
 }
